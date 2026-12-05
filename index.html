@@ -2,22 +2,95 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le vrai petit · Ropa infantil premium</title>
-<meta name="description" content="Ropa infantil premium en Camaná, Arequipa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le vrai petit · Gracias</title>
+<meta name="description" content="Le vrai petit concluyó. Gracias por ser parte de este proyecto.">
 <meta name="theme-color" content="#A24D5E">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Jost:wght@300..500&display=swap" rel="stylesheet">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #fbf6f4; }
-  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  :root{
+    --bg:#FBF6F3; --bg2:#F6EEEA; --card:#FFFFFF; --ink:#2B1D22; --ink2:#5A484E; --muted:#8C777D;
+    --rose:#EDB7C0; --rose2:#F7DCE1; --rose-ink:#A24D5E; --line:#EADCD9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1A1316; --bg2:#22191D; --card:#261C21; --ink:#F6ECEF; --ink2:#D9C8CE; --muted:#A8949A;
+           --rose:#C98A97; --rose2:#3A262D; --rose-ink:#F0A9B6; --line:#3A2C32; }
+  }
+  *{ box-sizing:border-box; margin:0; padding:0 }
+  html,body{ min-height:100%; }
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, var(--rose2), transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, var(--rose2), transparent 55%),
+      var(--bg);
+    color:var(--ink); font:300 17px/1.75 "Jost", system-ui, sans-serif;
+    display:grid; place-items:center; padding:48px 16px; min-height:100vh; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    position:relative; width:min(640px,100%); background:var(--card); border:1px solid var(--line);
+    border-radius:28px; padding:clamp(32px,7vw,64px) clamp(24px,7vw,64px) clamp(28px,6vw,48px);
+    box-shadow:0 40px 80px -40px rgba(120,50,70,.35); text-align:center;
+    animation:entra 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes entra{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:none } }
+  .sello{ width:84px; height:84px; margin:0 auto 26px; border-radius:50%; display:grid; place-items:center;
+          background:linear-gradient(145deg,var(--rose2),var(--rose)); color:var(--rose-ink);
+          box-shadow:0 16px 30px -14px var(--rose); }
+  .sello svg{ width:38px; height:38px }
+  .marca{ font:500 13px/1 "Jost", sans-serif; letter-spacing:.32em; text-transform:uppercase; color:var(--rose-ink); margin-bottom:18px }
+  h1{ font:400 clamp(32px,6.4vw,48px)/1.15 "Fraunces", Georgia, serif; letter-spacing:-.01em; margin-bottom:28px; text-wrap:balance }
+  h1 em{ font-style:italic; color:var(--rose-ink) }
+  p{ color:var(--ink2); margin:0 auto 18px; max-width:46ch; text-wrap:pretty }
+  .sep{ display:flex; align-items:center; gap:14px; justify-content:center; margin:34px 0 26px; color:var(--rose) }
+  .sep::before,.sep::after{ content:""; height:1px; width:70px; background:linear-gradient(90deg,transparent,var(--rose)) }
+  .sep::after{ transform:scaleX(-1) }
+  .sep svg{ width:16px; height:16px }
+  .firma{ font:italic 400 21px/1.4 "Fraunces", Georgia, serif; color:var(--ink) }
+  .firma small{ display:block; font:300 15px/1.6 "Jost", sans-serif; color:var(--muted); margin-top:4px; font-style:normal }
+  .lema{ margin-top:30px; font:italic 300 15px/1.4 "Fraunces", Georgia, serif; color:var(--muted) }
+  footer{ margin-top:28px; font-size:12.5px; letter-spacing:.08em; color:var(--muted) }
+  .corazones{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:-1 }
+  .corazones i{ position:absolute; bottom:-30px; color:var(--rose); opacity:0; animation:sube linear infinite }
+  .corazones svg{ width:100%; height:100% }
+  @keyframes sube{ 0%{ transform:translateY(0) rotate(0); opacity:0 } 12%{ opacity:.45 } 90%{ opacity:.25 } 100%{ transform:translateY(-110vh) rotate(25deg); opacity:0 } }
+  @media (prefers-reduced-motion: reduce){ .card{ animation:none } .corazones{ display:none } }
 </style>
 </head>
 <body>
-<!-- PEGA AQUÍ TU ENLACE /exec (entre las comillas de src) -->
-<iframe src="https://script.google.com/macros/s/AKfycbynrTOxejb7XkwCqxUfZ7DGdpXzMcVeAWarU4yiGO7b3d-Sj_aUtpNuA8uU9OrLAW7v5w/exec"
-        title="Le vrai petit"
-        allow="clipboard-write; fullscreen"
-        allowfullscreen></iframe>
+<div class="corazones" aria-hidden="true" id="cz"></div>
+
+<main class="card">
+  <div class="sello" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.8 6.6 4.5c2-.2 3.7.9 4.6 2.4h1.6c.9-1.5 2.6-2.6 4.6-2.4 3.7.3 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21z"/></svg>
+  </div>
+  <div class="marca">Le vrai petit</div>
+  <h1>Gracias por ser parte de <em>esta pequeña gran historia</em></h1>
+
+  <p>Le vrai petit nació como un proyecto institucional con un sueño sencillo: imaginar una tienda de ropa infantil hecha con cariño, desde Camaná, para cada familia que quisiera vestir a sus pequeños con ternura.</p>
+  <p>Hoy, con el corazón lleno, cerramos esta etapa. La tienda, el catálogo y el sistema ya no están disponibles, pero todo lo que vivimos construyéndolos se queda con nosotros.</p>
+  <p>A cada persona que visitó la página, que probó la app, que nos regaló una idea, una crítica o una palabra de aliento: <strong style="font-weight:500;color:var(--ink)">gracias</strong>. Ustedes hicieron que algo que empezó en un aula se sintiera real.</p>
+
+  <div class="sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg></div>
+
+  <div class="firma">Con cariño y gratitud,<small>el equipo de Le vrai petit</small></div>
+  <div class="lema">« Petites choses, grands souvenirs. »<br>Pequeñas cosas, grandes recuerdos.</div>
+  <footer>Camaná, Arequipa · 2026</footer>
+</main>
+
+<script>
+  // corazones que suben despacito al fondo
+  (function () {
+    var box = document.getElementById('cz'), h = '';
+    var svg = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 4.8 6.6 4.5c2-.2 3.7.9 4.6 2.4h1.6c.9-1.5 2.6-2.6 4.6-2.4 3.7.3 5.7 4.1 4.2 7.4C19.5 16.4 12 21 12 21z"/></svg>';
+    for (var i = 0; i < 14; i++) {
+      var s = 10 + Math.random() * 16;
+      h += '<i style="left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;animation-duration:' + (14 + Math.random() * 14) + 's;animation-delay:' + (-Math.random() * 28) + 's">' + svg + '</i>';
+    }
+    box.innerHTML = h;
+  })();
+</script>
 </body>
 </html>
